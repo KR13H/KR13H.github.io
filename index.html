@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Mann | Firmware & Hardware</title>
+<meta name="description" content="Krish Mann: SFU Computing Science student who builds where hardware meets software. Firmware, embedded systems, GPUs and startups.">
+<meta property="og:title" content="Krish Mann | Firmware & Hardware">
+<meta property="og:description" content="I build where hardware meets software.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d17'/><text x='50' y='66' font-size='52' text-anchor='middle' font-family='monospace' fill='%2322d3ee'>KM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d17; --bg2:#11142a; --card:#141833; --line:#232850;
+  --text:#e8eaf6; --muted:#9aa0c3;
+  --violet:#8b5cf6; --cyan:#22d3ee; --lime:#a3e635; --pink:#f472b6; --amber:#fbbf24;
+  --grad:linear-gradient(90deg,var(--violet),var(--cyan),var(--lime));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* animated background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.25;mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--violet);top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:var(--cyan);top:30%;right:-120px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:var(--lime);bottom:-120px;left:30%;opacity:.18;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,13,23,.7);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-weight:800;letter-spacing:.5px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+@media(max-width:700px){.links{display:none}}
+
+main{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:88px 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:28px}
+h2 .num{font-family:"JetBrains Mono",monospace;font-size:1rem;color:var(--cyan);margin-right:10px}
+
+/* hero */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hello{font-family:"JetBrains Mono",monospace;color:var(--cyan);margin-bottom:14px}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;font-weight:800}
+.hero h1 .g{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.typed{font-family:"JetBrains Mono",monospace;font-size:clamp(1rem,2.4vw,1.35rem);color:var(--muted);margin:18px 0 26px;min-height:1.6em}
+.typed b{color:var(--lime);font-weight:600}
+.cursor{display:inline-block;width:10px;background:var(--lime);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:640px;color:var(--muted);font-size:1.08rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:.25s}
+.btn.primary{background:var(--grad);color:#0b0d17;border:none}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(34,211,238,.35)}
+.btn.ghost:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:14px}
+.about p strong{color:var(--text)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat .n{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{color:var(--muted);font-size:.85rem}
+
+/* timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet),var(--cyan),var(--lime))}
+.item{position:relative;margin-bottom:34px}
+.item::before{content:"";position:absolute;left:-27px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.item .when{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--cyan)}
+.item h3{font-size:1.15rem;margin:2px 0}
+.item .org{color:var(--pink);font-weight:500}
+.item ul{margin:8px 0 0 18px;color:var(--muted)}
+.item li{margin:3px 0}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.3s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card:hover::after{opacity:1}
+.card .emoji{font-size:1.6rem}
+.card h3{margin:10px 0 4px;font-size:1.12rem}
+.card .badge{display:inline-block;font-size:.72rem;font-family:"JetBrains Mono",monospace;color:var(--amber);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.94rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:3px 9px;border-radius:8px;background:rgba(139,92,246,.14);color:#c4b5fd}
+.card .go{display:inline-block;margin-top:14px;font-size:.88rem;color:var(--cyan)}
+.card .go:hover{text-decoration:underline}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skillbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.skillbox h3{font-size:.95rem;margin-bottom:12px;font-family:"JetBrains Mono",monospace;color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:.85rem;transition:.2s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.contact p{color:var(--muted)}
+form{display:grid;gap:12px}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+textarea{min-height:120px;resize:vertical}
+button.btn{cursor:pointer;justify-content:center}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:40px 20px 60px;border-top:1px solid var(--line)}
+footer .heart{color:var(--pink)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav><div class="nav">
+  <a class="logo" href="#top">krish<span>.mann</span></a>
+  <div class="links mono">
+    <a href="#about">about</a><a href="#journey">journey</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#contact">contact</a>
+  </div>
+</div></nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hello">&gt; hello, world. I'm</p>
+    <h1>Krish Mann.<br><span class="g">I build where hardware<br>meets software.</span></h1>
+    <p class="typed"><span id="typed"></span><span class="cursor">&nbsp;</span></p>
+    <p class="lead">Computing Science student at Simon Fraser University with 8 months of firmware experience. I've been opening up computers since Grade 8 to see how they work, and I still haven't stopped.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/krish-mann/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.5 0h4.4v1.9h.1c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.5 3 5.5 7V22h-4.6v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V22H7.7V8z"/></svg>
+        Connect on LinkedIn</a>
+      <a class="btn ghost" href="Krish_Mann_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Download resume</a>
+      <a class="btn ghost" href="https://github.com/KR13H" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        GitHub</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <h2><span class="num">01.</span>About me</h2>
+    <div class="about">
+      <div>
+        <p>It started in <strong>Grade 8</strong>, when I opened up a PC for the first time and fell in love. Since then I've opened, repaired and upgraded <strong>around 100 PCs</strong>, fixed my own phone, and built speakers, smart devices and solar cookers just to see how they work.</p>
+        <p>That curiosity turned into a <strong>Firmware Engineering internship at Sepura Home</strong>, where I wrote ESP32 firmware with FreeRTOS and shipped over-the-air updates across 3+ hardware revisions. Today I'm finishing a <strong>B.Sc. in Computing Science at SFU</strong> with a <strong>Certificate in Innovation &amp; Entrepreneurship</strong>, and my capstone has me working on GPU graphics and neural shading.</p>
+        <p>Long term, I want to build technology that helps the environment, so the next generations can <strong>breathe better, consume better and innovate better</strong>.</p>
+        <p>Off the keyboard: mountain biking, swimming, football, table tennis and pickleball. I love networking events and meeting new people.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" data-count="8">0</div><div class="l">months of firmware experience</div></div>
+        <div class="stat"><div class="n" data-count="100" data-suffix="+">0</div><div class="l">PCs opened &amp; repaired</div></div>
+        <div class="stat"><div class="n" data-count="3">0</div><div class="l">top-3 competition finishes</div></div>
+        <div class="stat"><div class="n" data-count="3" data-suffix="+">0</div><div class="l">hardware revisions shipped with OTA</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="reveal">
+    <h2><span class="num">02.</span>Journey</h2>
+    <div class="timeline">
+      <div class="item reveal">
+        <div class="when">Sep 2026 – Present</div>
+        <h3>Software Systems Capstone <span class="org">· SFU, supervised by Dr. Ke Li</span></h3>
+        <ul>
+          <li>Learning real-time graphics in C++ and OpenGL: from Hello Triangle to cameras, compute shaders, a ray tracer and a NeRF-style ray marcher</li>
+          <li>Running NVIDIA RTX Neural Shading (RTXNS) training experiments on an RTX GPU</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Sep 2026 – Present</div>
+        <h3>Community Advisor <span class="org">· SFU Residence Life</span></h3>
+        <ul><li>Supporting and building community for students living in residence</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Jan 2025 – Aug 2025</div>
+        <h3>Firmware Engineering Intern <span class="org">· Sepura Home, Victoria BC</span></h3>
+        <ul>
+          <li>Developed C/C++ firmware on ESP32 for Wi-Fi and Bluetooth connectivity on the Sepurator smart home device</li>
+          <li>Scheduled sensor polling and control loops with FreeRTOS; shipped OTA updates across 3+ hardware revisions</li>
+          <li>Applied Kalman filtering to sensor telemetry; tested motor drivers, servos, IR and pressure sensors hands-on</li>
+          <li>Wrote architecture specs, system flows and test cases in an Agile team</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">2024 – 2025</div>
+        <h3>VP External Relations <span class="org">· SFU Data Science Student Society</span></h3>
+        <ul><li>Main liaison between 500+ members, university departments and industry sponsors</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Jan 2023 – Aug 2023</div>
+        <h3>Technical Support Analyst <span class="org">· IT Squad, Fraser International College</span></h3>
+        <ul><li>Go-to technician for a 200+ machine computer lab</li></ul>
+      </div>
+      <div class="item reveal">
+        <div class="when">Grade 8</div>
+        <h3>Opened my first PC <span class="org">· where it all began</span></h3>
+        <ul><li>And never stopped taking things apart</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <h2><span class="num">03.</span>Things I've built</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="emoji">🎨</div>
+        <span class="badge">capstone · in progress</span>
+        <h3>3D Graphics &amp; Neural Shading</h3>
+        <p>My SFU capstone: building up real-time rendering in C++/OpenGL (camera, compute shaders, ray tracing, ray marching), then experimenting with NVIDIA's RTXNS neural shading.</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GPU</span><span class="tag">RTXNS</span></div>
+        <a class="go" href="https://github.com/KR13H/capstone-opengl" target="_blank" rel="noopener">View repo →</a>
+      </div>
+      <div class="card reveal">
+        <div class="emoji">⚡</div>
+        <span class="badge">firmware · Sepura Home</span>
+        <h3>Smart Home Device Firmware</h3>
+        <p>ESP32 firmware with Wi-Fi/Bluetooth, FreeRTOS scheduling and OTA updates shipped across 3+ hardware revisions of the Sepurator.</p>
+        <div class="tags"><span class="tag">C/C++</span><span class="tag">ESP32</span><span class="tag">FreeRTOS</span><span class="tag">OTA</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="emoji">🦾</div>
+        <span class="badge">🥉 3rd place · StormHacks</span>
+        <h3>Rehabit</h3>
+        <p>AI stroke-rehab assistant. Tracks 33 body landmarks from a webcam and gives live voice coaching. I built the front end and real-time data pipeline.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Socket.IO</span><span class="tag">MediaPipe</span><span class="tag">Gemini</span></div>
+        <a class="go" href="https://github.com/KR13H/Rehabit" target="_blank" rel="noopener">View repo →</a>
+      </div>
+      <div class="card reveal">
+        <div class="emoji">🧠</div>
+        <span class="badge">CMPT 295 · SFU</span>
+        <h3>CacheRace</h3>
+        <p>Benchmarked 5 sorting algorithms on ARM and Intel Haswell CPUs, measuring L1/L3 cache misses and branch prediction to explain why the same code runs differently.</p>
+        <div class="tags"><span class="tag">C</span><span class="tag">x86-64</span><span class="tag">ARM</span><span class="tag">CPU architecture</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="emoji">💧</div>
+        <span class="badge">🏆 top 3 · Opportunity Fest</span>
+        <h3>HouseAqua+</h3>
+        <p>Over-the-pipe water flow sensor concept. I led the hardware design, took the housing from blank canvas to 3D print in one week, and pitched it to the judges.</p>
+        <div class="tags"><span class="tag">Onshape</span><span class="tag">3D printing</span><span class="tag">Pitching</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="emoji">🌐</div>
+        <span class="badge">project manager</span>
+        <h3>Web Translation App</h3>
+        <p>Led a team building a full-stack translation app with the EdenAI API and a SQL database, with automated CI/CD deploys through GitHub Actions.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">GitHub Actions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <h2><span class="num">04.</span>Toolbox</h2>
+    <div class="skills">
+      <div class="skillbox reveal"><h3>// languages</h3><div class="chips">
+        <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">x86-64 Assembly</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">MATLAB</span></div></div>
+      <div class="skillbox reveal"><h3>// firmware &amp; hardware</h3><div class="chips">
+        <span class="chip">ESP32</span><span class="chip">FreeRTOS</span><span class="chip">OTA updates</span><span class="chip">Wi-Fi / Bluetooth</span><span class="chip">Kalman filtering</span><span class="chip">Soldering</span><span class="chip">CPU architecture</span></div></div>
+      <div class="skillbox reveal"><h3>// tools</h3><div class="chips">
+        <span class="chip">Linux</span><span class="chip">Git</span><span class="chip">GDB</span><span class="chip">Valgrind</span><span class="chip">GitHub Actions</span><span class="chip">OpenGL</span><span class="chip">Onshape</span></div></div>
+      <div class="skillbox reveal"><h3>// people &amp; business</h3><div class="chips">
+        <span class="chip">Agile</span><span class="chip">Project management</span><span class="chip">Pitching</span><span class="chip">Customer interviews</span><span class="chip">Market research</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <h2><span class="num">05.</span>Let's connect</h2>
+    <div class="contact">
+      <div>
+        <p>I'm looking for <strong style="color:var(--text)">co-op roles for 2027</strong> in firmware, embedded systems, hardware validation and software. If you're working on something cool where hardware meets software, I'd love to hear about it.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://www.linkedin.com/in/krish-mann/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn ghost" href="Krish_Mann_Resume.pdf" download>Download resume</a>
+        </div>
+      </div>
+      <!-- FormSubmit: the first message sends an activation email to Krish. See NOTES.md -->
+      <form action="https://formsubmit.co/krishm13112@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from krish portfolio site">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" placeholder="Say hi, share a role, or ask me anything..." required></textarea>
+        <button class="btn primary" type="submit">Send message →</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="mono">Built by Krish Mann with <span class="heart">♥</span> and too much curiosity · <span id="yr"></span></p>
+</footer>
+
+<script>
+// typing effect
+const roles=["firmware engineer","embedded systems builder","hardware tinkerer since Grade 8","GPU graphics learner","future founder"];
+const el=document.getElementById("typed");let r=0,c=0,del=false;
+function tick(){const w=roles[r];el.innerHTML="&gt; <b>"+w.slice(0,c)+"</b>";
+  if(!del&&c<w.length){c++;setTimeout(tick,70)}
+  else if(!del){del=true;setTimeout(tick,1600)}
+  else if(c>0){c--;setTimeout(tick,35)}
+  else{del=false;r=(r+1)%roles.length;setTimeout(tick,300)}}
+tick();
+// reveal on scroll + count-up
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const n=e.target,t=+n.dataset.count,s=n.dataset.suffix||"";let v=0;
+  const step=()=>{v+=Math.max(1,Math.ceil(t/40));if(v>=t){n.textContent=t+s}else{n.textContent=v;requestAnimationFrame(step)}};step();co.unobserve(n)}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(x=>co.observe(x));
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
